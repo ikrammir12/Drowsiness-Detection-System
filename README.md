@@ -1,8 +1,9 @@
 # 🚗 Driver Drowsiness Detection System
 
-**Final Year Project (FYP)**  
-University of Azad Jammu and Kashmir  
-By: **M Subhan Munir Abbasi & Hussnian Abbasi**
+**Portfolio Project**  
+**Developer:** Mir Ikrammullah Reasani  
+
+> **Publication note:** This work was originally developed as a client project. Do not publish or redistribute this repository until the client has given explicit permission. This portfolio copy removes client-specific personal identifiers; it does not transfer ownership of any client-provided materials or grant a third-party license.
 
 ---
 
@@ -304,4 +305,4 @@ timestamp,session_time_s,frame,left_ear,right_ear,avg_ear,consec_frames,alert_tr
 
 ## License
 
-Academic project — University of Azad Jammu and Kashmir. All rights reserved.
+This repository is presented as a portfolio copy by Mir Ikrammullah Reasani. The project was originally developed for a client. Public release, redistribution, and reuse of client-provided materials require the client's explicit permission. No open-source license is granted by this notice.

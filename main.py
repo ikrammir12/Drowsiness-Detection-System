@@ -3,8 +3,8 @@
 ╔══════════════════════════════════════════════════════════════╗
 ║        DRIVER DROWSINESS DETECTION SYSTEM                    ║
 ║        Using MediaPipe Face Mesh + EAR Algorithm             ║
-║        Final Year Project — University of AJ&K               ║
-║        By: Name : M Subhan Munir Abbasi & Hussnian Abbasi    |                                         ║
+║        Portfolio Implementation                              ║
+║        Developer: Mir Ikrammullah Reasani                    ║
 ╚══════════════════════════════════════════════════════════════╝
 
 Entry point. Run this file to start the system.
@@ -65,7 +65,7 @@ def parse_args():
 def print_banner():
     print("\n" + "═" * 65)
     print("  🚗  DRIVER DROWSINESS DETECTION SYSTEM")
-    print("       University of Azad Jammu & Kashmir | FYP Project")
+    print("       Portfolio Project | Developer: Mir Ikrammullah Reasani")
     print("═" * 65)
     print(f"  EAR Threshold  : {Settings.EAR_THRESHOLD}")
     print(f"  Frame Limit    : {Settings.CONSEC_FRAMES} consecutive closed-eye frames")

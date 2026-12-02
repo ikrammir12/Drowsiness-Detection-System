@@ -11,9 +11,9 @@ setup(
     name="driver-drowsiness-detection",
     version="1.0.0",
     description="Real-time driver drowsiness detection using MediaPipe Face Mesh",
-    author="Subhan",
-    author_email="subhan@uajk.edu.pk",
-    url="https://github.com/subhan/driver-drowsiness-detection",
+    author="Mir Ikrammullah Reasani",
+    author_email="ikrammir69@gmail.com",
+    url="https://github.com/ikrammir12",
     packages=find_packages(),
     python_requires=">=3.9,<3.13",
     install_requires=[

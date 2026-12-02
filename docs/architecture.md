@@ -5,7 +5,7 @@
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                   DRIVER DROWSINESS DETECTION SYSTEM                │
-│                         FYP — UAJK — Subhan                         │
+│                         PORTFOLIO BUILD — MIR IKRAMMULLAH REASANI                         │
 └─────────────────────────────────────────────────────────────────────┘
 
 INPUT                   PROCESSING                      OUTPUT

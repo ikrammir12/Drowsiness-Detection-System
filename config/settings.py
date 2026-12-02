@@ -100,7 +100,7 @@ class Settings:
     # ──────────────────────────────────────────────────────────────
 
     # Main window title
-    WINDOW_TITLE: str = "Driver Drowsiness Detection System | FYP — Subhan"
+    WINDOW_TITLE: str = "Driver Drowsiness Detection System | Mir Ikrammullah Reasani"
 
     # Dashboard panel width (pixels) added beside video
     DASHBOARD_WIDTH: int = 320

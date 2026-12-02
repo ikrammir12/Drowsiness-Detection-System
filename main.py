@@ -1,9 +1,10 @@
+# Defence guide: Project entry point: run this file to start the live application or demo.
 """
 ╔══════════════════════════════════════════════════════════════╗
 ║        DRIVER DROWSINESS DETECTION SYSTEM                    ║
 ║        Using MediaPipe Face Mesh + EAR Algorithm             ║
 ║        Final Year Project — University of AJ&K               ║
-║        By: Subhan                                             ║
+║        By: Name : M Subhan Munir Abbasi & Hussnian Abbasi    |                                         ║
 ╚══════════════════════════════════════════════════════════════╝
 
 Entry point. Run this file to start the system.
@@ -26,6 +27,7 @@ from src.detector import DrowsinessDetector
 from config.settings import Settings
 
 
+# Read optional command-line settings such as camera index and demo mode.
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Driver Drowsiness Detection System",
@@ -59,11 +61,11 @@ def parse_args():
     return parser.parse_args()
 
 
+# Show the project title and basic run information.
 def print_banner():
     print("\n" + "═" * 65)
     print("  🚗  DRIVER DROWSINESS DETECTION SYSTEM")
     print("       University of Azad Jammu & Kashmir | FYP Project")
-    print("       By: Subhan")
     print("═" * 65)
     print(f"  EAR Threshold  : {Settings.EAR_THRESHOLD}")
     print(f"  Frame Limit    : {Settings.CONSEC_FRAMES} consecutive closed-eye frames")
@@ -71,10 +73,12 @@ def print_banner():
     print(f"  Alert Sound    : {'Enabled' if Settings.SOUND_ENABLED else 'Disabled'}")
     print(f"  Vibration Sim  : Enabled (Demo — no hardware required)")
     print("═" * 65)
-    print("  Press  Q  to quit  |  R  to reset counter  |  S  to screenshot")
+    print("  Press Q to quit | R to reset | S screenshot | G toggle Glasses Mode")
     print("═" * 65 + "\n")
 
 
+# Application entry point: choose the mode and start the detector.
+# Start here: choose live-camera mode or the synthetic demo.
 def main():
     args = parse_args()
 
@@ -99,5 +103,6 @@ def main():
         detector.run()
 
 
+# Run main() only when this file is executed directly.
 if __name__ == "__main__":
     main()

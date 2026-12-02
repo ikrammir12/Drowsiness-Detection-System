@@ -2,13 +2,13 @@
 
 **Final Year Project (FYP)**  
 University of Azad Jammu and Kashmir  
-By: **Subhan**
+By: **M Subhan Munir Abbasi & Hussnian Abbasi**
 
 ---
 
 ## Overview
 
-A real-time driver drowsiness detection system using **MediaPipe Face Mesh** and the **Eye Aspect Ratio (EAR)** algorithm. The system continuously monitors the driver's eye state via a webcam and triggers multi-modal alerts — **audio beeping**, **visual red flash**, and a **simulated seat vibration** — when prolonged eye closure is detected.
+A real-time academic driver drowsiness demo using **MediaPipe Face Mesh** and the **Eye Aspect Ratio (EAR)** algorithm. Press **G** to enable Glasses Mode; this switches to a simplified head-down signal when eyes are obscured. The system continuously monitors the driver's eye state via a webcam and triggers multi-modal alerts — **audio beeping**, **visual red flash**, and a **simulated seat vibration** — when prolonged eye closure is detected.
 
 ```
 ╔══════════════════════════════════════════════════════════╗
@@ -58,7 +58,7 @@ driver_drowsiness_detection/
 ## Installation
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.9–3.12 (the pinned MediaPipe release provides Windows wheels for these versions)
 - Webcam (or use `--demo` mode)
 
 ### Steps
@@ -72,8 +72,15 @@ python -m venv venv
 source venv/bin/activate       # Linux/Mac
 venv\Scripts\activate          # Windows
 
-# 3. Install dependencies
-pip install -r requirements.txt
+# 3. Install dependencies (Windows PowerShell)
+python -m pip install -r requirements.txt
+
+# If MediaPipe was already installed at an incompatible version, clean it first:
+# python -m pip uninstall -y mediapipe opencv-python opencv-contrib-python
+# python -m pip install -r requirements.txt
+
+# Verify the legacy FaceMesh API is available:
+# python -c "import mediapipe as mp; print(mp.__version__); print(mp.solutions.face_mesh)"
 ```
 
 ---
@@ -110,6 +117,7 @@ python main.py --no-vibration
 | `Q` or `ESC` | Quit the system |
 | `R` | Reset drowsy frame counter |
 | `S` | Save screenshot |
+| `G` | Toggle Glasses Mode (head-position monitoring only) |
 
 ---
 
@@ -139,6 +147,12 @@ Where **p1–p6** are the 6 MediaPipe Face Mesh landmark points around each eye:
 | Normal blink | 0.0 (lasts 2–4 frames) |
 | **Drowsiness** | **< 0.21 for ≥ 20 frames** |
 
+### Glasses Mode and Head Position
+
+Press **G** while the camera window is active to toggle Glasses Mode. This is a manual switch; the program does not claim to reliably identify glasses automatically. In Glasses Mode, eye-closure alerts are disabled and head position is used instead. The system checks both downward head movement and sustained left/right head tilt. The sideways-tilt threshold is 20 degrees relative to the learned neutral position, and a warning is triggered only after about 0.8 seconds of sustained movement. Keep your head upright and facing forward for about one second at startup/reset so the program can learn a neutral baseline. No manual camera calibration or 3-axis axis overlay is needed.
+
+This head-position method is a classroom demonstration, not a validated driver-safety device. It may miss some drowsiness and may alert on ordinary head movements; do not rely on it while driving.
+
 ### Detection Algorithm
 
 ```
@@ -151,8 +165,10 @@ For each video frame:
        increment counter
        if counter ≥ 20:
          ALERT (audio + visual + seat vibration sim)
-  6. Else:
-       reset counter + clear alert
+  6. Also measure the angle of the line joining the outer eye corners.
+  7. If downward score or side tilt exceeds its threshold for 25 frames:
+       trigger a head-position alert
+  8. Otherwise, reset the relevant head-pose counter and clear the alert
 ```
 
 ---

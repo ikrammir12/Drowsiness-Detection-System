@@ -1,3 +1,4 @@
+# Defence guide: Package metadata and installation configuration.
 """
 setup.py
 Setup file for the Driver Drowsiness Detection System.
@@ -14,11 +15,11 @@ setup(
     author_email="subhan@uajk.edu.pk",
     url="https://github.com/subhan/driver-drowsiness-detection",
     packages=find_packages(),
-    python_requires=">=3.8",
+    python_requires=">=3.9,<3.13",
     install_requires=[
-        "opencv-python>=4.8.0",
-        "mediapipe>=0.10.0",
-        "numpy>=1.24.0",
+        "opencv-contrib-python==4.11.0.86",
+        "mediapipe==0.10.21",
+        "numpy>=1.24,<2",
         "scipy>=1.11.0",
         "pygame>=2.5.0",
     ],

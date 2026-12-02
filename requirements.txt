@@ -1,22 +1,11 @@
-# ─────────────────────────────────────────────────────────────────
-# Driver Drowsiness Detection System — Python Dependencies
-# Install with:  pip install -r requirements.txt
-# ─────────────────────────────────────────────────────────────────
+# Driver Drowsiness Detection System
+# Use this pinned stack for the legacy MediaPipe FaceMesh API used by src/detector.py.
+# Install with: python -m pip install -r requirements.txt
 
-# Core computer vision
-opencv-python>=4.8.0
-
-# Face landmark detection (MediaPipe by Google)
-# Pinned to 0.10.x — the shim in src/detector.py handles both old & new API
-mediapipe>=0.10.0,<0.11.0
-
-# Numerical computing
-numpy>=1.24.0
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+numpy>=1.24,<2
 scipy>=1.11.0
-
-# Audio playback (optional — falls back to winsound/beep if absent)
 pygame>=2.5.0
-
-# Testing
 pytest>=7.4.0
 pytest-cov>=4.1.0
